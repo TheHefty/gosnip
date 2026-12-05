@@ -1,0 +1,9 @@
+{
+  "id": "a4f908b0",
+  "golang": "1.26.5",
+  "limits": {
+    "memory": "6g",
+    "memorySwap": "6g"
+  },
+  "beads": true
+}

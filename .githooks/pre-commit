@@ -1,0 +1,29 @@
+#!/bin/sh
+# Derivado do hook gerado pela jvsl.env.agents.container, sem a linha de
+# "generated": este arquivo é do projeto, porque acrescenta o check-conventions
+# que a inicialização pede, e o Configure o sobrescreveria.
+#
+# Mantém todo Markdown versionado abaixo do limite de tamanho das regras (50 KiB;
+# CHANGELOG.md isento) e roda o que segura cada convenção de docs/CONVENTIONS.md.
+# As duas ferramentas vêm na imagem do agent container. É um hook, não CI: dá
+# para pular com --no-verify, então é um lembrete para quem faz o commit.
+if ! command -v check-md-size >/dev/null 2>&1; then
+    echo "pre-commit: recusado: check-md-size não está no PATH, então a regra de tamanho do Markdown não pode ser conferida." >&2
+    echo "pre-commit: ele vem na imagem do agent container: faça o commit pela janela do container, ou reconstrua a imagem se ele faltar lá." >&2
+    exit 1
+fi
+if ! check-md-size; then
+    echo "pre-commit: recusado: um arquivo Markdown passou do limite de tamanho. A skill split-markdown o divide pelas seções, como as regras pedem: peça ao agente para dividi-lo." >&2
+    exit 1
+fi
+if ! command -v check-conventions >/dev/null 2>&1; then
+    echo "pre-commit: recusado: check-conventions não está no PATH, então as convenções de docs/CONVENTIONS.md não podem ser conferidas." >&2
+    echo "pre-commit: ele vem na imagem do agent container: faça o commit pela janela do container, ou reconstrua a imagem se ele faltar lá." >&2
+    exit 1
+fi
+check-conventions
+status=$?
+if [ "$status" -ne 0 ]; then
+    echo "pre-commit: recusado: check-conventions saiu com $status; a saída acima nomeia a convenção que não vale." >&2
+    exit "$status"
+fi

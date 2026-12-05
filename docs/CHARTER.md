@@ -70,9 +70,10 @@ nos snippets, busca fuzzy com pesos e ordenação por frecência.
 - **Prazo:** 8 dias, de 2026-12-05 a **2026-12-13**. O fim de semana de 5–6/12 fica para os
   documentos: este termo de abertura, a SRS, as convenções, o épico e as estórias com cenários. O de
   12–13/12 fica para o código da fatia.
-- **Horas:** **~19–26 h** de João. São ~5–8 h nos documentos e ~14–18 h no código, que ele escreve
-  enquanto aprende Go, incluindo o spike do `wl-copy`, a ligação do godog e os controles de segurança
-  da SRS (~2 h).
+- **Horas:** **~23,5–30 h** de João. São ~5–8 h nos documentos e ~18,5–22 h no código, que ele
+  escreve enquanto aprende Go. As horas do código são a soma das estimativas das 11 tasks acordadas
+  no refinamento de 2026-12-05, que incluem o spike do `wl-copy`, a ligação do godog e os controles
+  de segurança da SRS.
 
 As duas são estimativas. Uma emenda que leve o projeto além de qualquer uma delas volta a este termo
 de abertura antes, no seu próprio gate.
@@ -117,3 +118,8 @@ que era uma das formas principais de uso na ideia, ficou de fora para caber nas 
 segurança escolhidos no grilling da SRS acrescentam ~2 h ao código. O prazo não mudou. A emenda foi
 aceita por João Lima antes do gate da SRS, como a regra pede. No mesmo grilling, os `choices` nos
 parâmetros ficaram fora desta fatia.
+
+**Emenda 2, 2026-12-05.** As horas passaram de ~19–26 h para ~23,5–30 h. O refinamento quebrou as
+cinco estórias em 11 tasks, e a soma das estimativas delas (~18,5–22 h) passou das ~14–18 h que o
+código tinha. João escolheu emendar as horas, entre emendar as horas, empurrar o prazo ou cortar uma
+estória. O prazo continua 2026-12-13.

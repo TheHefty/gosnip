@@ -172,7 +172,7 @@ no projeto, apertar a defesa só atrapalharia agora".
 Entrega a fatia inteira do termo de abertura. Pronto quando o critério de "pronto" de lá valer.
 
 Deadline and hours: none — este épico é a fatia que o termo de abertura (com a emenda 1) já mede:
-prazo 2026-12-13 e ~14–18 h de código dentro das ~19–26 h.
+prazo 2026-12-13 e ~18,5–22 h de código dentro das ~23,5–30 h (emenda 2).
 
 Estórias:
 
